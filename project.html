@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Statistik Data - SIG Disabilitas Rembang</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Statistik dan grafik data penyandang disabilitas dan fasilitas pendidikan di Kabupaten Rembang." name="keywords">
+    <meta content="Visualisasi data demografi disabilitas dan ketersediaan sekolah inklusi/SLB." name="description">
+
+    <link href="img/favicon.ico" rel="icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Space+Grotesk&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="css/style.css" rel="stylesheet">
+    </head>
+
+<body>
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <div class="container-fluid sticky-top">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light border-bottom border-2 border-white">
+                <a href="index.html" class="navbar-brand">
+                    <h1>SIG</h1>
+                </a>
+                <button type="button" class="navbar-toggler ms-auto me-0" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto">
+                        <a href="index.html" class="nav-item nav-link">Beranda</a>
+                        <a href="about.html" class="nav-item nav-link">Informasi</a>
+                        <a href="project.html" class="nav-item nav-link active">Statistik</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <div class="container-fluid pb-5 bg-light hero-header">
+        <div class="container py-5">
+            <div class="row g-3 align-items-center">
+                <div class="col-12 text-center">
+                    <h1 class="display-1 mb-0 animated slideInLeft">Statistik Data</h1>
+                    <h5 class="d-inline-block border border-2 border-white py-3 px-5 mb-0 animated slideInRight text-primary bg-white rounded-pill mt-3">
+                        Ringkasan Visualisasi Data Penyandang Disabilitas
+                    </h5>
+                    <nav aria-label="breadcrumb" class="d-none d-lg-block">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="index.html">Beranda</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Statistik</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid py-5">
+        <div class="container py-5">
+            <div class="text-center mx-auto mb-5 wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h1 class="display-5 mb-0">Visualisasi Data Utama</h1>
+            </div>
+            
+           <div class="row g-4">
+  <!-- Diagram Lingkaran Persentase -->
+  <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+    <div class="card p-4 h-100 shadow-sm border-0">
+      <h4 class="card-title text-primary mb-3">
+        <i class="fa fa-chart-pie me-2"></i>Persentase Jenis Disabilitas
+      </h4>
+      <p class="card-text">
+        Diagram lingkaran menampilkan persentase penyandang disabilitas berdasarkan jenis (Fisik, Netra, Rungu, Mental, dsb.).
+      </p>
+      <div style="height: 300px; width: 100%; display:flex; align-items:center; justify-content:center;">
+  <canvas id="chartJenisDisabilitas" width="280" height="280"></canvas>
+</div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Diagram Batang Fasilitas -->
+  <div class="col-lg-6 wow fadeIn" data-wow-delay="0.3s">
+    <div class="card p-4 h-100 shadow-sm border-0">
+      <h4 class="card-title text-primary mb-3">
+        <i class="fa fa-chart-bar me-2"></i>Jumlah Fasilitas Pendidikan per Kecamatan
+      </h4>
+      <p class="card-text">
+        Diagram batang membandingkan jumlah SLB dan Sekolah Inklusi di setiap kecamatan di Kabupaten Rembang.
+      </p>
+      <div style="height: 300px; width: 100%; display:flex; align-items:center; justify-content:center;">
+  <canvas id="chartFasilitasPendidikan" width="280" height="280"></canvas>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+                <div class="col-lg-12 pt-5 wow fadeIn" data-wow-delay="0.5s">
+                    <h2 class="text-primary text-center mb-4">Ringkasan Data Kecamatan</h2>
+                    <div class="table-responsive">
+                         <table class="table table-bordered table-striped table-hover" style="min-width: 800px;">
+                            <thead class="bg-dark text-white">
+                                <tr>
+                                    <th>Kecamatan</th>
+                                    <th>Jumlah Disabilitas</th>
+                                    <th>Fasilitas SLB</th>
+                                    <th>Sekolah Inklusi</th>
+                                    <th>Rasio Disabilitas/Fasilitas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>Rembang</td>
+                                <td>34</td>
+                                <td>6 (SLBN Rembang)</td>
+                                <td>3</td>
+                                <td>3,78</td>
+                            </tr>
+                            <tr>
+                                <td>Lasem</td>
+                                <td>20</td>
+                                <td>1 (SLBN Lasem)</td>
+                                <td>2</td>
+                                <td>6,67</td>
+                            </tr>
+                            <tr>
+                                <td>Sulang</td>
+                                <td>21</td>
+                                <td>-</td>
+                                <td>1</td>
+                                <td>21,00</td>
+                            </tr>
+                            <tr>
+                                <td>Pamotan</td>
+                                <td>23</td>
+                                <td>-</td>
+                                <td>1</td>
+                                <td>23,00</td>
+                            </tr>
+                            <tr>
+                                <td>Bulu</td>
+                                <td>16</td>
+                                <td>-</td>
+                                <td>1</td>
+                                <td>16,00</td>
+                            </tr>
+                            <tr>
+                                <td>Kaliori</td>
+                                <td>23</td>
+                                <td>-</td>
+                                <td>1</td>
+                                <td>23,00</td>
+                            </tr>
+                            <tr>
+                                <td>Sumber</td>
+                                <td>18</td>
+                                <td>-</td>
+                                <td>1</td>
+                                <td>18,00</td>
+                            </tr>
+                            <tr>
+                                <td>Gunem</td>
+                                <td>16</td>
+                                <td>-</td>
+                                <td>1</td>
+                                <td>16,00</td>
+                            </tr>
+                            <tr>
+                                <td>Sale</td>
+                                <td>15</td>
+                                <td>-</td>
+                                <td>1</td>
+                                <td>15,00</td>
+                            </tr>
+                            <tr>
+                                <td>Sarang</td>
+                                <td>23</td>
+                                <td>-</td>
+                                <td>1</td>
+                                <td>23,00</td>
+                            </tr>
+                            <tr>
+                                <td>Sedan</td>
+                                <td>21</td>
+                                <td>-</td>
+                                <td>1</td>
+                                <td>21,00</td>
+                            </tr>
+                            <tr>
+                                <td>Pancur</td>
+                                <td>22</td>
+                                <td>-</td>
+                                <td>1</td>
+                                <td>22,00</td>
+                            </tr>
+                            <tr>
+                                <td>Kragan</td>
+                                <td>27</td>
+                                <td>-</td>
+                                <td>1</td>
+                                <td>27,00</td>
+                            </tr>
+                            <tr>
+                                <td>Sluke</td>
+                                <td>13</td>
+                                <td>-</td>
+                                <td>1</td>
+                                <td>13,00</td>
+                            </tr>
+                            <!-- Library Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// DIAGRAM LINGKARAN: Persentase jenis disabilitas
+const ctxPie = document.getElementById('chartJenisDisabilitas');
+new Chart(ctxPie, {
+  type: 'pie',
+  data: {
+    labels: ['Fisik', 'Netra', 'Rungu', 'Mental', 'Fisik & Mental', 'Lainnya'],
+    datasets: [{
+      // contoh persentase, bisa kamu sesuaikan
+      data: [17.3, 7.1, 17.0, 47.7, 3.5, 7.5],
+      backgroundColor: [
+        '#4e79a7','#f28e2c','#e15759',
+        '#76b7b2','#59a14f','#edc949'
+      ],
+      borderColor: '#ffffff',
+      borderWidth: 2
+    }]
+  },
+  options: {
+    plugins: {
+      legend: { position: 'bottom' }
+    }
+  }
+});
+
+// DIAGRAM BATANG: jumlah SLB & sekolah inklusi per kecamatan
+const ctxBar = document.getElementById('chartFasilitasPendidikan');
+new Chart(ctxBar, {
+  type: 'bar',
+  data: {
+    labels: ['Rembang', 'Lasem', 'Sulang', 'Pamotan', 'Bulu', 'Kaliori'],
+    datasets: [
+      {
+        label: 'SLB',
+        data: [1, 1, 0, 0, 0, 0],
+        backgroundColor: '#4e79a7'
+      },
+      {
+        label: 'Sekolah Inklusi',
+        data: [3, 2, 1, 1, 1, 1],
+        backgroundColor: '#f28e2c'
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'bottom' }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: { precision: 0 }
+      }
+    }
+  }
+});
+</script>
+
+                            </tbody>
+
+                        </table>
+                    </div>
+                    <div class="text-center mt-4">
+                         <a href="index.html#tabelFasilitas" class="btn btn-primary py-3 px-5">Lihat Data Detail</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.1s">
+        </div>
+    <div class="container-fluid copyright py-4">
+        <div class="container wow fadeIn" data-wow-delay="0.1s">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    &copy; <a class="border-bottom" href="#">SIG Disabilitas Rembang</a>, All Right Reserved.
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="footer-menu">
+                        <a href="index.html">Beranda</a>
+                        <a href="#">Bantuan</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

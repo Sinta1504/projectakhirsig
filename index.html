@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Persebaran Disabilitas</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Space+Grotesk&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid sticky-top">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light border-bottom border-2 border-white">
+                <a href="index.html" class="navbar-brand">
+                    <h1>Sistem Informasi Geografis</h1>
+                    <h1>Sebaran Penyandang Disabilitas dan</h1>
+                     <h1>Fasilitas Pendidikan di Kabupaten Rembang</h1>
+                </a>
+                <button type="button" class="navbar-toggler ms-auto me-0" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+               <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto">
+                        <a href="index.html" class="nav-item nav-link">Beranda</a>
+                        <a href="about.html" class="nav-item nav-link">Informasi</a>
+                        <a href="project.html" class="nav-item nav-link">Statistik</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+
+    <!-- Hero Start -->
+    <div class="container-fluid pb-5 hero-header bg-light mb-5">
+        <div class="container py-5">
+            <div class="row g-5 align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h1 class="display-1 mb-4 animated slideInRight">Peta Sebaran  <span class="text-primary">Penyandang Disabilitas</span>
+                        dan fasilitas pendidikan</h1>
+                    <h5 class="d-inline-block border border-2 border-white py-3 px-5 mb-0 animated slideInRight">
+                     di Kabupaten Rembang</h5>
+                </div>
+                <div class="map-container">
+    <iframe src="qgis2web_2025_12_15-12_22_31_867000/index.html" frameborder="0"></iframe>
+</div>
+                <div class="map-container">
+    <iframe src="qgis2web_2025_12_15-11_01_47_178000/index.html" frameborder="0"></iframe>
+</div>
+                
+            </div>
+            <div class="row g-5 animated fadeIn">
+                <div class="col-md-6 col-lg-3">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0 btn-square border border-2 border-white me-3">
+                            <i class="fa fa-robot text-primary"></i>
+                        </div>
+                        <h5 class="lh-base mb-0">Jumlah penyandang disabilitas</h5>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0 btn-square border border-2 border-white me-3">
+                            <i class="fa fa-robot text-primary"></i>
+                        </div>
+                        <h5 class="lh-base mb-0">Jumlah fasilitas pendidikan</h5>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0 btn-square border border-2 border-white me-3">
+                            <i class="fa fa-robot text-primary"></i>
+                        </div>
+                        <h5 class="lh-base mb-0">Jumlah kecamatan</h5>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0 btn-square border border-2 border-white me-3">
+                            <i class="fa fa-robot text-primary"></i>
+                        </div>
+                        <h5 class="lh-base mb-0">Total data yang sudah terinput</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hero End -->
+     <!-- Form pencarian dan filter -->
+<form id="filterForm" class="mb-4">
+  <div class="row g-3 align-items-center">
+    <div class="col-md-3">
+      <input type="text" id="searchSekolah" class="form-control" placeholder="Cari nama sekolah/desa...">
+    </div>
+    <div class="col-md-3">
+      <select id="filterKecamatan" class="form-select">
+        <option value="">Semua Kecamatan</option>
+        <option value="Rembang">Rembang</option>
+        <option value="Lasem">Lasem</option>
+        <option value="Sulang">Sulang</option>
+        <!-- Tambahkan kecamatan lain -->
+      </select>
+    </div>
+    <div class="col-md-3">
+      <select id="filterDisabilitas" class="form-select">
+        <option value="">Jenis Disabilitas</option>
+        <option value="Fisik">Fisik</option>
+        <option value="Netra">Netra</option>
+        <option value="Rungu">Rungu</option>
+        <option value="Mental">Mental</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <select id="filterFasilitas" class="form-select">
+        <option value="">Jenis Fasilitas Pendidikan</option>
+        <option value="SLB">SLB</option>
+        <option value="Inklusi">Sekolah Inklusi</option>
+      </select>
+    </div>
+  </div>
+</form>
+
+<!-- Contoh Tabel (isi data kelas atau fetch dari backend) -->
+<table class="table table-bordered" id="tabelFasilitas">
+  <thead>
+    <tr>
+      <th>Nama Sekolah</th>
+      <th>Kecamatan</th>
+      <th>Jenis Disabilitas</th>
+      <th>Jenis Fasilitas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SLB Negeri Rembang</td>
+      <td>Rembang</td>
+      <td>Fisik, Netra, Rungu, Mental</td>
+      <td>SLB</td>
+    </tr>
+    <tr>
+      <td>SDN Sukoharjo</td>
+      <td>Rembang</td>
+      <td>Fisik</td>
+      <td>Inklusi</td>
+    </tr>
+    <tr>
+      <td>SLB Negeri Lasem</td>
+      <td>Lasem</td>
+      <td>Tunadaksa</td>
+      <td>SLB</td>
+    </tr>
+    <!-- Tambahkan baris data lainnya -->
+  </tbody>
+</table>
+
+<!-- Script filter dan cari -->
+<script>
+document.getElementById('filterForm').addEventListener('input', function() {
+  var searchValue = document.getElementById('searchSekolah').value.toLowerCase();
+  var kecValue = document.getElementById('filterKecamatan').value;
+  var disabilitasValue = document.getElementById('filterDisabilitas').value;
+  var fasilitasValue = document.getElementById('filterFasilitas').value;
+
+  var rows = document.querySelectorAll('#tabelFasilitas tbody tr');
+  rows.forEach(function(row) {
+    var namaSekolah = row.cells[0].textContent.toLowerCase();
+    var kecamatan = row.cells[1].textContent;
+    var disabilitas = row.cells[2].textContent;
+    var fasilitas = row.cells[3].textContent;
+
+    var show = true;
+    if (searchValue && !namaSekolah.includes(searchValue)) show = false;
+    if (kecValue && kecamatan !== kecValue) show = false;
+    if (disabilitasValue && !disabilitas.includes(disabilitasValue)) show = false;
+    if (fasilitasValue && fasilitas !== fasilitasValue) show = false;
+
+    row.style.display = show ? '' : 'none';
+  });
+});
+</script>
+<!-- Responsive Detail & Map Section -->
+<div class="container py-5">
+  <div class="row g-5 align-items-start">
+  <div class="alert alert-info mt-3 d-none" id="infoMap">
+    Klik pada desa/kelurahan di peta untuk detail.
+  </div>
+</div>
+
+
+
+    <!-- Detail Info Lokasi -->
+    <div class="col-lg-6">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h4 id="namaLokasi">Detail Lokasi</h4>
+        </div>
+        <div class="card-body" id="detailLokasi">
+          <!-- Placeholder info, auto-update on click -->
+          <ul class="list-group mb-3">
+            <li class="list-group-item"><i class="fa fa-home text-primary me-2"></i><b>Nama Desa/Kelurahan:</b> - </li>
+            <li class="list-group-item"><i class="fa fa-users text-primary me-2"></i><b>Jumlah Penyandang Disabilitas:</b> - </li>
+            <li class="list-group-item"><i class="fa fa-school text-primary me-2"></i><b>Daftar Fasilitas Pendidikan:</b>
+              <ul class="mt-2 mb-0">
+                <li>SLB Negeri Rembang - SLB</li>
+                <li>SDN Sukoharjo - Inklusi</li>
+                <!-- Auto-populated dari data -->
+              </ul>
+            </li>
+            <li class="list-group-item"><i class="fa fa-phone-alt text-primary me-2"></i><b>Kontak Sekolah:</b> - </li>
+            <li class="list-group-item"><i class="fa fa-image text-primary me-2"></i><b>Gambar Fasilitas:</b>
+              <div class="mt-2">
+                <img src="img/tabel_fasilitas_pendidikan.png" alt="Fasilitas Pendidikan" style="max-width:100%;height:auto;border-radius:8px;">
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Responsive Detail Section -->
+
+    <div class="container-fluid py-5">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+    <img class="img-fluid w-100" src="img/tabel.png" alt="Ilustrasi singkat tentang SIG Disabilitas">
+    </div>
+
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+    <h1 class="mb-5"><span class="text-uppercase text-primary bg-light px-2">Pemetaan Sebaran Penyandang Disabilitas</span> Dan Fasilitas Pendidikan di Kabupaten Rembang</h1>
+    
+    <p class="mb-4">
+        Berdasarkan informasi dari Badan Pusat Statistik (BPS) tentang jumlah penyandang disabilitas di Kabupaten Rembang pada tahun 2024, terungkap bahwa dari total 287 desa/kelurahan di area tersebut, terdapat 46 desa/kelurahan yang melaporkan keberadaan penduduk dengan disabilitas. <br>
+    </p>
+    <p class="mb-5">
+        Angka ini menunjukkan bahwa meskipun permasalahan disabilitas ada, mayoritas desa/kelurahan di Kabupaten Rembang, yang berjumlah 241 desa/kelurahan, tidak mencatatkan adanya penyandang disabilitas selama periode sensus Potensi Desa (Podes) itu. Data ini menjadi penting untuk memahami distribusi awal isu inklusivitas di Kabupaten Rembang.
+    </p>
+
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- Project Start -->
+    <!-- <div class="container-fluid mt-5">
+        <div class="container mt-5">
+            <div class="row g-0">
+                <div class="col-lg-5 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="d-flex flex-column justify-content-center bg-primary h-100 p-5">
+                        <h1 class="text-white mb-5">Our Latest <span
+                                class="text-uppercase text-primary bg-light px-2">Projects</span></h1>
+                        <h4 class="text-white mb-0"><span class="display-1">6</span> of our latest projects</h4>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-0">
+                        <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.2s">
+                            <div class="project-item position-relative overflow-hidden">
+                                <img class="img-fluid w-100" src="img/project-1.jpg" alt="">
+                                <a class="project-overlay text-decoration-none" href="">
+                                    <h4 class="text-white">Kitchen</h4>
+                                    <small class="text-white">72 Projects</small>
+                                </a>
+                            </div>
+                        </div> -->
+                        <!-- <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                            <div class="project-item position-relative overflow-hidden">
+                                <img class="img-fluid w-100" src="img/project-2.jpg" alt="">
+                                <a class="project-overlay text-decoration-none" href="">
+                                    <h4 class="text-white">Bathroom</h4>
+                                    <small class="text-white">67 Projects</small>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.4s">
+                            <div class="project-item position-relative overflow-hidden">
+                                <img class="img-fluid w-100" src="img/project-3.jpg" alt="">
+                                <a class="project-overlay text-decoration-none" href="">
+                                    <h4 class="text-white">Bedroom</h4>
+                                    <small class="text-white">53 Projects</small>
+                                </a>
+                            </div>
+                        </div> -->
+                        <!-- <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                            <div class="project-item position-relative overflow-hidden">
+                                <img class="img-fluid w-100" src="img/project-4.jpg" alt="">
+                                <a class="project-overlay text-decoration-none" href="">
+                                    <h4 class="text-white">Living Room</h4>
+                                    <small class="text-white">33 Projects</small>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.6s">
+                            <div class="project-item position-relative overflow-hidden">
+                                <img class="img-fluid w-100" src="img/project-5.jpg" alt="">
+                                <a class="project-overlay text-decoration-none" href="">
+                                    <h4 class="text-white">Furniture</h4>
+                                    <small class="text-white">87 Projects</small>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.7s">
+                            <div class="project-item position-relative overflow-hidden">
+                                <img class="img-fluid w-100" src="img/project-6.jpg" alt="">
+                                <a class="project-overlay text-decoration-none" href="">
+                                    <h4 class="text-white">Rennovation</h4>
+                                    <small class="text-white">69 Projects</small>
+                                </a>
+                            </div> -->
+                        <!-- </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <!-- Project End -->
+
+
+    <!-- Service Start -->
+    <!-- <div class="container-fluid py-5">
+        <div class="container py-5">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5 wow fadeIn" data-wow-delay="0.1s">
+                    <h1 class="mb-5">Our Creative <span
+                            class="text-uppercase text-primary bg-light px-2">Pendidikan</span></h1>
+                    <p>Aliqu diam
+                        amet diam et eos labore. Clita erat ipsum et lorem et sit, sed stet no labore lorem sit. Sanctus
+                        clita duo justo et tempor eirmod magna dolore erat amet</p>
+                    <p class="mb-5">Tempor erat elitr rebum at clita. Diam dolor diam ipsum et tempor sit. Aliqu diam
+                        amet diam et eos labore. Clita erat ipsum et lorem et sit, sed stet no labore lorem sit. Sanctus
+                        clita duo justo et tempor eirmod magna dolore erat amet</p>
+                    <div class="d-flex align-items-center bg-light">
+                        <div class="btn-square flex-shrink-0 bg-primary" style="width: 100px; height: 100px;">
+                            <i class="fa fa-phone fa-2x text-white"></i>
+                        </div>
+                        <div class="px-3">
+                            <h3>+0123456789</h3>
+                            <span>Call us direct 24/7 for get a free consultation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-0">
+                        <div class="col-md-6 wow fadeIn" data-wow-delay="0.2s">
+                            <div class="service-item h-100 d-flex flex-column justify-content-center bg-primary">
+                                <a href="" class="service-img position-relative mb-4">
+                                    <img class="img-fluid w-100" src="img/service-1.jpg" alt="">
+                                    <h3>Interior Design</h3>
+                                </a>
+                                <p class="mb-0">Erat ipsum justo amet duo et elitr dolor, est duo duo eos lorem sed diam
+                                    stet diam sed stet lorem.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 wow fadeIn" data-wow-delay="0.4s">
+                            <div class="service-item h-100 d-flex flex-column justify-content-center bg-light">
+                                <a href="" class="service-img position-relative mb-4">
+                                    <img class="img-fluid w-100" src="img/service-2.jpg" alt="">
+                                    <h3>Implement</h3>
+                                </a>
+                                <p class="mb-0">Erat ipsum justo amet duo et elitr dolor, est duo duo eos lorem sed diam
+                                    stet diam sed stet lorem.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 wow fadeIn" data-wow-delay="0.6s">
+                            <div class="service-item h-100 d-flex flex-column justify-content-center bg-light">
+                                <a href="" class="service-img position-relative mb-4">
+                                    <img class="img-fluid w-100" src="img/service-3.jpg" alt="">
+                                    <h3>Renovation</h3>
+                                </a>
+                                <p class="mb-0">Erat ipsum justo amet duo et elitr dolor, est duo duo eos lorem sed diam
+                                    stet diam sed stet lorem.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 wow fadeIn" data-wow-delay="0.8s">
+                            <div class="service-item h-100 d-flex flex-column justify-content-center bg-primary">
+                                <a href="" class="service-img position-relative mb-4">
+                                    <img class="img-fluid w-100" src="img/service-4.jpg" alt="">
+                                    <h3>Commercial</h3>
+                                </a>
+                                <p class="mb-0">Erat ipsum justo amet duo et elitr dolor, est duo duo eos lorem sed diam
+                                    stet diam sed stet lorem.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <!-- Service End -->
+
+
+    <!-- Team Start -->
+    <!-- <div class="container-fluid bg-light py-5">
+        <div class="container py-5">
+            <h1 class="mb-5">Our Professional <span class="text-uppercase text-primary bg-light px-2">Designers</span>
+            </h1>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="team-item position-relative overflow-hidden">
+                        <img class="img-fluid w-100" src="img/team-1.jpg" alt="">
+                        <div class="team-overlay">
+                            <small class="mb-2">Architect</small>
+                            <h4 class="lh-base text-light">Boris Johnson</h4>
+                            <div class="d-flex justify-content-center">
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
+                    <div class="team-item position-relative overflow-hidden">
+                        <img class="img-fluid w-100" src="img/team-2.jpg" alt="">
+                        <div class="team-overlay">
+                            <small class="mb-2">Architect</small>
+                            <h4 class="lh-base text-light">Donald Pakura</h4>
+                            <div class="d-flex justify-content-center">
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.5s">
+                    <div class="team-item position-relative overflow-hidden">
+                        <img class="img-fluid w-100" src="img/team-3.jpg" alt="">
+                        <div class="team-overlay">
+                            <small class="mb-2">Architect</small>
+                            <h4 class="lh-base text-light">Bradley Gordon</h4>
+                            <div class="d-flex justify-content-center">
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <!-- <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.7s">
+                    <div class="team-item position-relative overflow-hidden">
+                        <img class="img-fluid w-100" src="img/team-4.jpg" alt="">
+                        <div class="team-overlay">
+                            <small class="mb-2">Architect</small>
+                            <h4 class="lh-base text-light">Alexander Bell</h4>
+                            <div class="d-flex justify-content-center">
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a class="btn btn-outline-primary btn-sm-square border-2 me-2" href="">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+        <!-- </div>
+    </div> -->
+    <!-- Team End -->
+
+
+    <!-- Testimonial Start -->
+    <!-- <div class="container-xxl py-5">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-12 col-lg-9">
+                    <div class="owl-carousel testimonial-carousel wow fadeIn" data-wow-delay="0.2s">
+                        <div class="testimonial-item">
+                            <div class="row g-5 align-items-center">
+                                <div class="col-md-6">
+                                    <div class="testimonial-img">
+                                        <img class="img-fluid" src="img/testimonial-1.jpg" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="testimonial-text pb-5 pb-md-0">
+                                        <h3>Sustainable Material</h3>
+                                        <p>Aliqu diam amet diam et eos labore. Clita erat ipsum et lorem et sit, sed
+                                            stet no labore lorem sit. Sanctus clita duo justo et tempor eirmod magna
+                                            dolore erat
+                                            amet</p>
+                                        <h5 class="mb-0">Boris Johnson</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                        <!-- <div class="testimonial-item">
+                            <div class="row g-5 align-items-center">
+                                <div class="col-md-6">
+                                    <div class="testimonial-img">
+                                        <img class="img-fluid" src="img/testimonial-2.jpg" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="testimonial-text pb-5 pb-md-0">
+                                        <h3>Customer Satisfaction</h3>
+                                        <p>Clita erat ipsum et lorem et sit, sed
+                                            stet no labore lorem sit. Sanctus clita duo justo et tempor eirmod magna
+                                            dolore erat
+                                            amet</p>
+                                        <h5 class="mb-0">Alexander Bell</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                        <!-- <div class="testimonial-item">
+                            <div class="row g-5 align-items-center">
+                                <div class="col-md-6">
+                                    <div class="testimonial-img">
+                                        <img class="img-fluid" src="img/testimonial-3.jpg" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="testimonial-text pb-5 pb-md-0">
+                                        <h3>Budget Friendly</h3>
+                                        <p>Diam amet diam et eos labore. Clita erat ipsum et lorem et sit, sed
+                                            stet no labore lorem sit. Sanctus clita duo justo et tempor eirmod magna
+                                            dolore erat
+                                            amet</p>
+                                        <h5 class="mb-0">Bradley Gordon</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <!-- Testimonial End -->
+
+
+     <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.1s">
+        </div>
+    <div class="container-fluid copyright py-4">
+        <div class="container wow fadeIn" data-wow-delay="0.1s">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    &copy; <a class="border-bottom" href="#">SIG Disabilitas Rembang</a>, All Right Reserved.
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="footer-menu">
+                        <a href="index.html">Beranda</a>
+                        <a href="#">Bantuan</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+
+    <script src="resources/qgis2web_expressions.js"></script>
+    <script src="resources/polyfills.js"></script>
+    <script src="./resources/functions.js"></script>
+    <script src="./resources/ol.js"></script>
+    <script src="./resources/ol3-layerswitcher.js"></script>
+    <script src="layers/LapakGIS_Batas_Kecamatan_2024_0.js"></script>
+    <script src="styles/LapakGIS_Batas_Kecamatan_2.js"></script>
+    </body>
+
+</html>
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+            <script src="resources/qgis2web_expressions.js"></script>
+        <script src="resources/polyfills.js"></script>
+        <script src="./resources/functions.js"></script>
+        <script src="./resources/ol.js"></script>
+        <script src="./resources/ol3-layerswitcher.js"></script>
+        <script src="layers/LapakGIS_Batas_Kecamatan_2024_0.js"></script>
+        <script src="styles/LapakGIS_Batas_Kecamatan_2024_0_style.js"></script>
+        <script src="./layers/layers.js" type="text/javascript"></script> 
+        <script src="./resources/qgis2web.js"></script>
+        <script src="./resources/Autolinker.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
